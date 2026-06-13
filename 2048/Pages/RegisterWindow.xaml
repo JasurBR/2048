@@ -1,0 +1,106 @@
+﻿<Window x:Class="Game2048.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация / Вход" Height="700" Width="550"
+        WindowStartupLocation="CenterScreen"
+        Background="#FAF8EF">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto" MinHeight="0"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="2048" FontSize="48" FontWeight="ExtraBold" 
+                   Foreground="#776E65" HorizontalAlignment="Center" Margin="0,0,0,30" Width="116">
+            <TextBlock.Effect>
+                <DropShadowEffect BlurRadius="5" ShadowDepth="2" Opacity="0.3"/>
+            </TextBlock.Effect>
+        </TextBlock>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="16" Padding="25" 
+                BorderBrush="#BBADA0" BorderThickness="1">
+            <StackPanel>
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="LoginTab" Content="ВХОД" 
+                            Background="#8F7A66" Foreground="White"
+                            FontSize="16" FontWeight="Bold" Padding="20,10"
+                            BorderThickness="0" Cursor="Hand" Click="LoginTab_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8,0,0,8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    <Button x:Name="RegisterTab" Content="РЕГИСТРАЦИЯ" Grid.Column="1"
+                            Background="#EEE4DA" Foreground="#776E65"
+                            FontSize="16" FontWeight="Bold" Padding="20,10"
+                            BorderThickness="0" Cursor="Hand" Click="RegisterTab_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="0,8,8,0"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+
+                <StackPanel x:Name="LoginPanel" Visibility="Visible">
+                    <TextBlock Text="👋 Добро пожаловать!" FontSize="18" FontWeight="Bold" 
+                               Foreground="#776E65" Margin="0,0,0,20" TextAlignment="Center"/>
+                    <TextBlock Text="Имя пользователя" FontSize="12" Foreground="#776E65" Margin="0,0,0,5"/>
+                    <TextBox x:Name="LoginUsername" FontSize="14" Padding="10" Margin="0,0,0,15"
+                             Background="#FAF8EF" BorderBrush="#BBADA0" BorderThickness="1"/>
+                    <TextBlock Text="Пароль" FontSize="12" Foreground="#776E65" Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="LoginPassword" FontSize="14" Padding="10" Margin="0,0,0,20"
+                                 Background="#FAF8EF" BorderBrush="#BBADA0" BorderThickness="1"/>
+                    <Button x:Name="LoginButton" Content="ВОЙТИ" Click="LoginButton_Click"
+                            Background="#8F7A66" Foreground="White" FontSize="16" 
+                            FontWeight="Bold" Padding="15" Cursor="Hand" BorderThickness="0" Height="57">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    <TextBlock x:Name="LoginMessage" Text="" FontSize="12" 
+                               Foreground="#E74C3C" TextAlignment="Center" Margin="0,10,0,0"/>
+                </StackPanel>
+
+                <StackPanel x:Name="RegisterPanel" Visibility="Collapsed">
+                    <TextBlock Text="📝 Создать аккаунт" FontSize="18" FontWeight="Bold" 
+                               Foreground="#776E65" Margin="0,0,0,20" TextAlignment="Center"/>
+                    <TextBlock Text="Имя пользователя" FontSize="12" Foreground="#776E65" Margin="0,0,0,5"/>
+                    <TextBox x:Name="RegUsername" FontSize="14" Padding="10" Margin="0,0,0,15"
+                             Background="#FAF8EF" BorderBrush="#BBADA0" BorderThickness="1"/>
+                    <TextBlock Text="Пароль" FontSize="12" Foreground="#776E65" Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="RegPassword" FontSize="14" Padding="10" Margin="0,0,0,15"
+                                 Background="#FAF8EF" BorderBrush="#BBADA0" BorderThickness="1"/>
+                    <TextBlock Text="Подтвердите пароль" FontSize="12" Foreground="#776E65" Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="RegConfirmPassword" FontSize="14" Padding="10" Margin="0,0,0,20"
+                                 Background="#FAF8EF" BorderBrush="#BBADA0" BorderThickness="1"/>
+                    <Button x:Name="RegisterButton" Content="ЗАРЕГИСТРИРОВАТЬСЯ" Click="RegisterButton_Click"
+                            Background="#8F7A66" Foreground="White" FontSize="15" 
+                            FontWeight="Bold" Padding="1" Cursor="Hand" BorderThickness="0" Height="45">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    <TextBlock x:Name="RegisterMessage" Text="" FontSize="12" 
+                               Foreground="#E74C3C" TextAlignment="Center" Margin="0,10,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Button Grid.Row="2" Content="Выйти" Click="ExitButton_Click" 
+                Background="Transparent" Foreground="#BBADA0" 
+                BorderThickness="0" Cursor="Hand" Margin="0,20,0,0"
+                FontSize="14" HorizontalAlignment="Center" Width="42"/>
+    </Grid>
+</Window>
